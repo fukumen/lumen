@@ -52,6 +52,7 @@ export function OnboardingWizard({
 }) {
   const { t } = useI18n();
   const step = computeCurrentStep(hosts, dismissedAt, true);
+  const [mintedToken, setMintedToken] = useState<string | null>(null);
   if (step === null) return null;
 
   // RFC 0005 onboarding keys are deeply nested (3+ levels). The
@@ -91,6 +92,7 @@ export function OnboardingWizard({
             <Step2Body
               t={tt}
               onMinted={(m) => {
+                setMintedToken(m.token);
                 const next: Host[] = [
                   ...hosts,
                   {
@@ -108,6 +110,7 @@ export function OnboardingWizard({
             <Step3Body
               t={tt}
               hostName={hosts[hosts.length - 1]?.name ?? "agent"}
+              token={mintedToken}
               onContinue={() => onHostsChange?.(hosts)}
             />
           )}
@@ -228,10 +231,12 @@ function Step2Body({
 function Step3Body({
   t,
   hostName,
+  token,
   onContinue,
 }: {
   t: (k: string) => string;
   hostName: string;
+  token: string | null;
   onContinue: () => void;
 }) {
   const [minted, setMinted] = useState<MintedToken | null>(null);
@@ -243,7 +248,7 @@ function Step3Body({
           {t("settings.onboarding.step3.installTitle")}: <code>{hostName}</code>
         </p>
         <div className="flex justify-end gap-2">
-          <GhostButton onClick={() => setMinted({ hostName, token: "demo-token" })}>
+          <GhostButton onClick={() => setMinted({ hostName, token: token ?? "demo-token" })}>
             {t("settings.onboarding.step3.elsewhere")}
           </GhostButton>
         </div>
