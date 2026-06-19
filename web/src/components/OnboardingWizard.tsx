@@ -71,11 +71,11 @@ export function OnboardingWizard({
           className="fixed left-1/2 top-1/2 z-50 w-[min(560px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-6 shadow-2xl"
           aria-describedby={undefined}
         >
-          <Dialog.Title className="sr-only">{tt("onboarding.title")}</Dialog.Title>
+          <Dialog.Title className="sr-only">{tt("settings.onboarding.title")}</Dialog.Title>
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] uppercase tracking-wider text-[color:var(--color-muted)]">
-                {tt("onboarding.stepLabel")}
+                {tt("settings.onboarding.stepLabel")}
               </p>
               <h2 className="text-xl font-semibold text-[color:var(--color-fg)]">
                 {stepTitle(tt, step)}
@@ -132,13 +132,13 @@ function stepTitle(
 ): string {
   switch (step) {
     case 1:
-      return t("onboarding.step1.title");
+      return t("settings.onboarding.step1.title");
     case 2:
-      return t("onboarding.step2.title");
+      return t("settings.onboarding.step2.title");
     case 3:
-      return t("onboarding.step3.title");
+      return t("settings.onboarding.step3.title");
     case 4:
-      return t("onboarding.step4.title");
+      return t("settings.onboarding.step4.title");
   }
 }
 
@@ -160,17 +160,17 @@ function SkipAfter({ onSkip }: { onSkip: () => void }) {
     <button
       type="button"
       onClick={onSkip}
-      title={tAny("onboarding.skipWarn")}
+      title={tAny("settings.onboarding.skipWarn")}
       className="text-xs text-[color:var(--color-muted)] underline-offset-2 hover:underline"
     >
-      {tAny("onboarding.skip")}
+      {tAny("settings.onboarding.skip")}
     </button>
   );
 }
 
 function Step1Body({ t }: { t: (k: string) => string }) {
   return (
-    <p className="text-sm text-[color:var(--color-fg)]">{t("onboarding.step1.body")}</p>
+    <p className="text-sm text-[color:var(--color-fg)]">{t("settings.onboarding.step1.body")}</p>
   );
 }
 
@@ -202,12 +202,12 @@ function Step2Body({
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <p className="text-sm text-[color:var(--color-fg)]">{t("onboarding.step2.body")}</p>
+      <p className="text-sm text-[color:var(--color-fg)]">{t("settings.onboarding.step2.body")}</p>
       <input
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder={t("onboarding.step2.placeholder")}
+        placeholder={t("settings.onboarding.step2.placeholder")}
         autoFocus
         className="w-full rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm"
       />
@@ -218,7 +218,7 @@ function Step2Body({
       )}
       <div className="flex justify-end">
         <PrimaryButton type="submit" disabled={busy || !name.trim()}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t("onboarding.step2.cta")}
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t("settings.onboarding.step2.cta")}
         </PrimaryButton>
       </div>
     </form>
@@ -238,13 +238,13 @@ function Step3Body({
   if (!minted) {
     return (
       <div className="space-y-3">
-        <p className="text-sm text-[color:var(--color-fg)]">{t("onboarding.step3.body")}</p>
+        <p className="text-sm text-[color:var(--color-fg)]">{t("settings.onboarding.step3.body")}</p>
         <p className="text-xs text-[color:var(--color-muted)]">
-          {t("onboarding.step3.installTitle")}: <code>{hostName}</code>
+          {t("settings.onboarding.step3.installTitle")}: <code>{hostName}</code>
         </p>
         <div className="flex justify-end gap-2">
           <GhostButton onClick={() => setMinted({ hostName, token: "demo-token" })}>
-            {t("onboarding.step3.elsewhere")}
+            {t("settings.onboarding.step3.elsewhere")}
           </GhostButton>
         </div>
       </div>
@@ -252,7 +252,7 @@ function Step3Body({
   }
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[color:var(--color-fg)]">{t("onboarding.step3.body")}</p>
+      <p className="text-sm text-[color:var(--color-fg)]">{t("settings.onboarding.step3.body")}</p>
       <TokenReveal
         hostName={minted.hostName}
         token={minted.token}
@@ -260,7 +260,7 @@ function Step3Body({
       />
       <div className="flex justify-end">
         <PrimaryButton onClick={onContinue}>
-          {t("onboarding.step3.elsewhere")}
+          {t("settings.onboarding.step3.elsewhere")}
           <ArrowRight className="ml-1 h-4 w-4" />
         </PrimaryButton>
       </div>
@@ -348,34 +348,34 @@ function Step4Body({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-[color:var(--color-fg)]">{t("onboarding.step4.body")}</p>
+      <p className="text-sm text-[color:var(--color-fg)]">{t("settings.onboarding.step4.body")}</p>
       <div className="flex items-center gap-2 text-xs text-[color:var(--color-muted)]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        {t("onboarding.step4.checking")}…
+        {t("settings.onboarding.step4.checking")}…
       </div>
 
       <div className="rounded-md border border-[color:var(--color-border)] bg-[color:var(--color-card)] p-3">
         <p className="text-[11px] uppercase tracking-wider text-[color:var(--color-muted)]">
-          {t("onboarding.step4.checking")}
+          {t("settings.onboarding.step4.checking")}
         </p>
         <p className="mt-1 font-mono text-xs">{window.location.origin}</p>
         <p className="mt-1 flex items-center gap-1.5 text-xs">
           {reachable === "checking" && (
             <>
               <Loader2 className="h-3 w-3 animate-spin" />
-              {t("onboarding.step4.checking")}…
+              {t("settings.onboarding.step4.checking")}…
             </>
           )}
           {reachable === "ok" && (
             <>
               <CheckCircle2 className="h-3 w-3 text-[color:var(--color-success)]" />
-              {t("onboarding.step4.ok")}
+              {t("settings.onboarding.step4.ok")}
             </>
           )}
           {reachable === "unreachable" && (
             <>
               <AlertTriangle className="h-3 w-3 text-[color:var(--color-warn)]" />
-              {t("onboarding.step4.unreachable")}
+              {t("settings.onboarding.step4.unreachable")}
             </>
           )}
         </p>
@@ -384,7 +384,7 @@ function Step4Body({
           onClick={() => setRecheck((n) => n + 1)}
           className="mt-2 text-[11px] text-[color:var(--color-muted)] underline-offset-2 hover:underline"
         >
-          {t("onboarding.step4.checking")}
+          {t("settings.onboarding.step4.checking")}
         </button>
       </div>
 

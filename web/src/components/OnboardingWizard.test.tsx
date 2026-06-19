@@ -49,9 +49,9 @@ describe("OnboardingWizard", () => {
       />,
     );
     // Step 2 title key
-    expect(screen.getByText("onboarding.step2.title")).toBeInTheDocument();
+    expect(screen.getByText("settings.onboarding.step2.title")).toBeInTheDocument();
     // Step 2 CTA
-    expect(screen.getByRole("button", { name: "onboarding.step2.cta" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "settings.onboarding.step2.cta" })).toBeInTheDocument();
   });
 
   it("renders step 3 when admin + host exist but no metrics", () => {
@@ -62,7 +62,7 @@ describe("OnboardingWizard", () => {
         onDismissed={() => {}}
       />,
     );
-    expect(screen.getByText("onboarding.step3.title")).toBeInTheDocument();
+    expect(screen.getByText("settings.onboarding.step3.title")).toBeInTheDocument();
   });
 
   it("renders step 4 when admin + host + at least one metric", () => {
@@ -76,7 +76,7 @@ describe("OnboardingWizard", () => {
         onDismissed={() => {}}
       />,
     );
-    expect(screen.getByText("onboarding.step4.title")).toBeInTheDocument();
+    expect(screen.getByText("settings.onboarding.step4.title")).toBeInTheDocument();
   });
 
   it("renders nothing when dismissedAt is set (replay required)", () => {
@@ -104,9 +104,9 @@ describe("OnboardingWizard", () => {
         onDismissed={() => {}}
       />,
     );
-    const input = screen.getByPlaceholderText("onboarding.step2.placeholder");
+    const input = screen.getByPlaceholderText("settings.onboarding.step2.placeholder");
     fireEvent.change(input, { target: { value: "nas" } });
-    fireEvent.click(screen.getByRole("button", { name: "onboarding.step2.cta" }));
+    fireEvent.click(screen.getByRole("button", { name: "settings.onboarding.step2.cta" }));
 
     await waitFor(() => expect(createSpy).toHaveBeenCalledWith("nas"));
   });
